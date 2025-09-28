@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidad – T-Tetris 1</title>
+<style>
+    /* === Reset básico === */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #fff;
+        background: #0d0d0d;
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    /* === Fondo estilo Tetris === */
+    body::before{
+        content: "";
+        position: fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background-image:
+          radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+          url('https://upload.wikimedia.org/wikipedia/commons/7/7c/Tetris_theme_blocks.svg');
+        background-size: 40px 40px, 400px;
+        background-repeat: repeat, repeat;
+        opacity:0.15;
+        z-index:-1;
+        animation: moveBg 60s linear infinite;
+    }
+    @keyframes moveBg {
+        from {background-position:0 0, 0 0;}
+        to   {background-position:0 0, 400px 400px;}
+    }
+
+    /* === Contenedor principal === */
+    .container{
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 40px;
+        background: rgba(0,0,0,0.7);
+        border: 2px solid #00e5ff;
+        border-radius: 12px;
+        box-shadow: 0 0 20px #00e5ff66;
+    }
+
+    h1{
+        text-align:center;
+        font-size: 2.2rem;
+        color: #00e5ff;
+        margin-bottom: 20px;
+        text-shadow: 0 0 8px #00e5ff;
+    }
+
+    h2{
+        margin-top: 30px;
+        margin-bottom: 10px;
+        color: #00b8d4;
+        border-left: 4px solid #00e5ff;
+        padding-left: 8px;
+    }
+
+    p, li{margin-bottom:15px;}
+    ul{margin-left:20px;}
+
+    footer{
+        text-align:center;
+        margin-top:40px;
+        font-size:0.9rem;
+        color:#bbb;
+    }
+
+    a{color:#00e5ff;text-decoration:none;}
+    a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Política de Privacidad de T-Tetris 1</h1>
+    <p><strong>Fecha de Entrada en Vigor:</strong> <span id="fecha"></span></p>
+
+    <p>Bienvenido a <strong>T-Tetris 1</strong> (en adelante, "el Juego"), desarrollado por GamesTech. Esta Política de Privacidad describe cómo GamesTech (en adelante, "nosotros", "nuestro") recopila, usa y protege la información que podamos obtener a través de tu uso del Juego.</p>
+
+    <p>Tu privacidad es importante para nosotros. Al descargar, instalar, acceder o utilizar el Juego, aceptas las prácticas descritas en esta Política de Privacidad. Si no estás de acuerdo, por favor, no utilices el Juego.</p>
+
+    <h2>1. Información que Recopilamos</h2>
+    <ul>
+        <li><strong>Datos de Juego Locales:</strong>
+            <ul>
+                <li><strong>Puntuaciones Altas (High Scores):</strong> El Juego guarda tus puntuaciones más altas localmente en tu dispositivo.</li>
+                <li><strong>Récord Personal:</strong> Tu mejor puntuación personal se guarda solo en tu dispositivo.</li>
+                <li><strong>Progreso del Juego:</strong> Información temporal sobre tu nivel y puntuación en partidas activas.</li>
+            </ul>
+        </li>
+        <li><strong>Información Técnica (No Personal):</strong> En el futuro, podríamos recopilar datos técnicos anónimos (tipo de dispositivo, sistema operativo, fallos, estadísticas de uso) únicamente para mejorar el Juego.</li>
+    </ul>
+
+    <h2>2. Cómo Utilizamos tu Información</h2>
+    <p>La información se utiliza para:</p>
+    <ul>
+        <li>Guardar y mostrar tus puntuaciones altas y récord personal.</li>
+        <li>(Si se recopila información técnica) Mejorar rendimiento, estabilidad y experiencia de juego.</li>
+    </ul>
+
+    <h2>3. No Recopilamos Información Personal Sensible</h2>
+    <p>No recopilamos datos personales como nombre, correo, dirección o ubicación precisa.</p>
+
+    <h2>4. Compartir tu Información</h2>
+    <p>No compartimos tu información personal con terceros. Si en el futuro recopilamos datos técnicos anónimos, podrían ser procesados por proveedores de análisis confiables, siempre bajo estricta confidencialidad.</p>
+
+    <h2>5. Seguridad de los Datos</h2>
+    <p>Aplicamos medidas razonables para proteger los datos locales, aunque ningún sistema es totalmente seguro.</p>
+
+    <h2>6. Privacidad de los Niños</h2>
+    <p>El Juego no está dirigido a menores de 13 años. No recopilamos conscientemente información de niños.</p>
+
+    <h2>7. Tus Opciones y Control</h2>
+    <ul>
+        <li>Puedes borrar los datos del Juego (incluidas puntuaciones) desde la configuración de tu dispositivo.</li>
+        <li>(En caso de datos técnicos futuros) Se informará cómo desactivar su recopilación.</li>
+    </ul>
+
+    <h2>8. Cambios a esta Política</h2>
+    <p>Podemos actualizar esta Política y publicaremos la nueva versión aquí con la fecha de entrada en vigor actualizada.</p>
+
+    <h2>9. Contáctanos</h2>
+    <p>Si tienes preguntas, escríbenos a: <a href="mailto:privacidad.gamestech@example.com">privacidad.gamestech@example.com</a></p>
+
+    <footer>
+        T-Tetris Retro – Un producto de GamesTech. Creado por Samuel Romero C.
+    </footer>
+</div>
+
+<script>
+    // Inserta la fecha actual automáticamente
+    document.getElementById("fecha").textContent =
+        new Date().toLocaleDateString("es-ES", { day:'2-digit', month:'long', year:'numeric' });
+</script>
+
+</body>
+</html>
