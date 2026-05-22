@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - TTetris</title>
+    <title>Privacy Policy - Tetra Block Puzzle: Sillar</title>
     <!-- Fuente Pixel Art -->
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
@@ -22,8 +22,9 @@
             image-rendering: pixelated;
         }
 
+        /* === FONDO ANIMADO PIXELADO === */
         body {
-            background-color: #202020;
+            background-color: #1a1a1a;
             font-family: 'Press Start 2P', cursive;
             color: var(--color-darkest);
             display: flex;
@@ -32,54 +33,91 @@
             min-height: 100vh;
             padding: 20px;
             line-height: 1.8;
-            font-size: 12px;
+            font-size: 11px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Capa de bloques cayendo */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                /* Representación simple de piezas de Tetris en SVG */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M0 0h20v20H0zm20 20h20v20H20zm20 0h20v20H40zM20 40h20v20H20z' fill='%23306230' fill-opacity='0.15'/%3E%3Cpath d='M60 0h20v20H60zm0 20h20v20H60zM40 40h20v20H40zm20 0h20v20H60z' fill='%230f380f' fill-opacity='0.15'/%3E%3C/svg%3E");
+            background-size: 160px 160px;
+            z-index: -2;
+            animation: fallingBlocks 20s linear infinite;
+        }
+
+        /* Efecto de líneas de escaneo (Retro Scanlines) */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            background-size: 100% 4px, 3px 100%;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        @keyframes fallingBlocks {
+            from { background-position: 0 0; }
+            to { background-position: 0 800px; }
         }
 
         /* Pantalla de Game Boy */
         .gb-screen {
             background-color: var(--color-lightest);
             width: 100%;
-            max-width: 800px;
+            max-width: 850px;
             padding: 40px 20px;
-            border: 20px solid #333;
-            border-radius: 10px 10px 50px 10px;
+            border: 15px solid #333;
+            border-radius: 10px 10px 60px 10px;
             position: relative;
-            box-shadow: 20px 20px 0px #111;
+            box-shadow: 25px 25px 0px #000;
+            z-index: 1;
         }
 
         .gb-screen::after {
             content: "DOT MATRIX WITH STEREO SOUND";
             position: absolute;
-            top: -15px;
+            top: -12px;
             left: 50%;
             transform: translateX(-50%);
-            color: #777;
-            font-size: 8px;
+            color: #666;
+            font-size: 7px;
             letter-spacing: 2px;
         }
 
         .content {
             border: 4px solid var(--color-darkest);
-            padding: 20px;
+            padding: 25px;
             background-color: var(--color-lightest);
+            max-height: 70vh;
+            overflow-y: auto;
         }
 
         h1 {
             text-align: center;
-            font-size: 18px;
+            font-size: 16px;
             margin-bottom: 30px;
             text-transform: uppercase;
-            border-bottom: 4px solid var(--color-darkest);
-            padding-bottom: 10px;
+            border-bottom: 6px double var(--color-darkest);
+            padding-bottom: 15px;
         }
 
         h2 {
-            font-size: 14px;
-            margin-top: 40px;
+            font-size: 12px;
+            margin-top: 35px;
             margin-bottom: 15px;
             background-color: var(--color-darkest);
             color: var(--color-lightest);
-            padding: 5px;
+            padding: 6px;
             display: inline-block;
         }
 
@@ -90,31 +128,33 @@
 
         ul {
             list-style: none;
-            padding-left: 10px;
+            padding-left: 5px;
         }
 
         ul li::before {
-            content: "> ";
+            content: "[■] ";
+            color: var(--color-dark);
         }
 
         .date-box {
             text-align: center;
             border: 2px dashed var(--color-darkest);
-            padding: 10px;
+            padding: 12px;
             margin-bottom: 30px;
+            font-size: 9px;
         }
 
         .highlight {
             color: var(--color-dark);
-            text-decoration: underline;
+            font-weight: bold;
         }
 
         footer {
             margin-top: 50px;
             text-align: center;
             font-size: 8px;
-            border-top: 2px solid var(--color-darkest);
-            padding-top: 20px;
+            border-top: 4px double var(--color-darkest);
+            padding-top: 25px;
         }
 
         a {
@@ -128,10 +168,13 @@
             color: var(--color-lightest);
         }
 
-        /* Estilo Scrollbar Retro */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: var(--color-light); }
-        ::-webkit-scrollbar-thumb { background: var(--color-darkest); }
+        /* Scrollbar estilo 8-bit */
+        .content::-webkit-scrollbar { width: 12px; }
+        .content::-webkit-scrollbar-track { background: var(--color-light); }
+        .content::-webkit-scrollbar-thumb { 
+            background: var(--color-darkest); 
+            border: 2px solid var(--color-lightest);
+        }
 
     </style>
 </head>
@@ -142,51 +185,53 @@
         <h1>Privacy Policy</h1>
         
         <div class="date-box">
+            SYSTEM STATUS: ONLINE <br>
             LAST UPDATE: <span id="fecha"></span>
         </div>
 
-        <p>Welcome, Player 1. This document explains how <span class="highlight">Tetra Block Puzzle: Sillar</span> (developed by GamesTech-Samuel Romero Camacho) handles data.</p>
+        <p>Welcome, Player 1. This document explains how <span class="highlight">Tetra Block Puzzle: Sillar</span> (developed by GamesTech-Samuel Romero Camacho) handles your dataquest.</p>
 
-        <h2>1. DATA WE COLLECT (ITEMS)</h2>
+        <h2>1. DATA ITEMS COLLECTED</h2>
         <ul>
-            <li><strong>LOCAL DATA:</strong> High scores, game progress, and unlocked themes are stored ONLY on your device.</li>
-            <li><strong>ANALYTICS:</strong> We use Google Firebase to collect anonymous usage data (e.g., "Game Over" events, level reached, or device type). This contains NO personal info.</li>
-            <li><strong>PURCHASES:</strong> For Premium upgrades, Google Play handles all payment info. We only receive a confirmation "token".</li>
+            <li><strong>LOCAL SAVE DATA:</strong> High scores, level progress, and unlocked skins are stored locally on your device storage.</li>
+            <li><strong>ANALYTICS (XP):</strong> We use Google Firebase to collect anonymous metrics (Game Over events, levels reached, device model). This helps us balance the game.</li>
+            <li><strong>TRANSACTIONS:</strong> Premium upgrades are handled by Google Play Billing. We never see your credit card data.</li>
         </ul>
 
         <h2>2. HOW WE USE DATA</h2>
-        <p>We use info to level up the game experience:</p>
+        <p>Information is used to upgrade the game experience:</p>
         <ul>
             <li>To track world records (anonymously).</li>
-            <li>To fix bugs (Game Over for crashes!).</li>
-            <li>To remember your custom settings (Volume, Themes).</li>
+            <li>To debug crashes (Game Over for bugs!).</li>
+            <li>To save your custom UI preferences.</li>
         </ul>
 
-        <h2>3. NO SPYWARE</h2>
-        <p>We DO NOT collect your name, email, location, or contacts. Your private life is your own quest.</p>
+        <h2>3. NO SPYWARE POLICY</h2>
+        <p>We do not collect names, emails, GPS locations, or microphone data. Your privacy is a legendary item we protect.</p>
 
-        <h2>4. THIRD PARTIES</h2>
-        <p>We share anonymous technical data with:</p>
+        <h2>4. THIRD PARTY NPCS</h2>
+        <p>Anonymous technical data is shared with:</p>
         <ul>
-            <li><strong>Google Firebase:</strong> For gameplay analytics.</li>
-            <li><strong>Google Play Billing:</strong> To process your support for the dev.</li>
+            <li><strong>Google Firebase:</strong> Gameplay telemetry.</li>
+            <li><strong>Google Play Billing:</strong> Secure purchase processing.</li>
         </ul>
 
-        <h2>5. DELETE DATA</h2>
-        <p>Want to clear your save file? You can delete all data by clearing the app cache in your Android Settings. Game Over = Reset.</p>
+        <h2>5. RESET DATA (GAME OVER)</h2>
+        <p>You can delete all your progress and data at any time by clearing the App Cache/Data in your Android System Settings.</p>
 
         <h2>6. CONTACT THE DEV</h2>
-        <p>If you find a glitch in this policy, contact us at:<br>
-        <a href="mailto:samuel.romero@example.com">Techgame.samuibi@gmail.com</a></p>
+        <p>If you find a glitch in this policy, send a message to:<br><br>
+        <a href="mailto:Techgame.samuibi@gmail.com">TECHGAME.SAMUIBI@GMAIL.COM</a></p>
 
         <footer>
             (c) 1985-2027 GamesTech <br>
-            CREATED BY SAMUEL ROMERO C.
+            STORY & CODE BY SAMUEL ROMERO C.
         </footer>
     </div>
 </div>
 
 <script>
+    // Fecha en formato retro
     document.getElementById("fecha").textContent =
         new Date().toLocaleDateString("en-US", { day:'2-digit', month:'short', year:'numeric' }).toUpperCase();
 </script>
